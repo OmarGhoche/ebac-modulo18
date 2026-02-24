@@ -1,0 +1,166 @@
+// ═══════════════════════════════════════════════════════════
+// VARIÁVEIS
+// ═══════════════════════════════════════════════════════════
+
+@primary-color: #182C61;
+@secondary-color: #44bd32;
+@text-color: #fff;
+@background-color: #f5f6fa;
+@light-green: #4cd137;
+
+@font-family: Roboto, sans-serif;
+@border-radius: 8px;
+
+// ═══════════════════════════════════════════════════════════
+// MIXINS
+// ═══════════════════════════════════════════════════════════
+
+.flex-center() {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.transition(@property: all, @duration: 0.3s) {
+    transition: @property @duration ease;
+}
+
+.rounded(@radius: @border-radius) {
+    border-radius: @radius;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESET E ESTILOS GLOBAIS
+// ═══════════════════════════════════════════════════════════
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: @font-family;
+}
+
+body {
+    background-color: @background-color;
+}
+
+li {
+    list-style: none;
+}
+
+// ═══════════════════════════════════════════════════════════
+// CONTAINER
+// ═══════════════════════════════════════════════════════════
+
+.container {
+    max-width: 1024px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+// ═══════════════════════════════════════════════════════════
+// HEADER
+// ═══════════════════════════════════════════════════════════
+
+header {
+    background-color: @primary-color;
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+    }
+
+    .menu {
+        display: flex;
+
+        li {
+            font-weight: bold;
+            margin-left: 24px;
+
+            a {
+                color: @text-color;
+                text-decoration: none;
+                .transition();
+
+                &:hover {
+                    opacity: 0.8;
+                }
+            }
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SEÇÃO
+// ═══════════════════════════════════════════════════════════
+
+section {
+    padding: 56px 0;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUTOS
+// ═══════════════════════════════════════════════════════════
+
+.products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 32.66%);
+    column-gap: 1%;
+    row-gap: 4%;
+    width: 100%;
+
+    .product-item {
+        img {
+            width: 100%;
+            .rounded(16px);
+        }
+    }
+
+    .product-button {
+        display: block;
+        background-color: @secondary-color;
+        color: @text-color;
+        text-align: center;
+        padding: 8px 0;
+        .rounded();
+        margin-top: 8px;
+        text-decoration: none;
+        .transition();
+
+        &:hover {
+            background-color: @light-green;
+            transform: scale(1.05);
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESPONSIVIDADE
+// ═══════════════════════════════════════════════════════════
+
+@media screen and (max-width: 1023px) {
+    .container {
+        max-width: 80%;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 48.5%);
+        column-gap: 3%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .products {
+        display: block;
+    }
+
+    .product-item {
+        margin-bottom: 32px;
+    }
+}
